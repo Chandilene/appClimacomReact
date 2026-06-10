@@ -1,0 +1,194 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease;
+
+  background-image: url("./assets/bgs/cityDefault.png");
+  overflow: hidden;
+}
+
+.bg-thunderstorm {
+  background-image: url("./assets/bgs/tempestade.jpg");
+}
+.bg-snow {
+  background-image: url("./assets/bgs/nevasca.jpg");
+}
+.bg-rain {
+  background-image: url("./assets/bgs/chuva.jpg");
+}
+.bg-drizzle {
+  background-image: url("./assets/bgs/chuva.jpg");
+}
+.bg-clear {
+  background-image: url("./assets/bgs/enrolarado.jpg");
+}
+.bg-clouds {
+  background-image: url("./assets/bgs/nublado.jpg");
+}
+
+.weather {
+  background-color: rgba(255, 255, 255, 0.39);
+  backdrop-filter: blur(8px);
+  margin: 20px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.weather h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.weather form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.weather form input {
+  padding: 10px;
+  border: none;
+  flex: 1;
+  border-radius: 4px;
+  outline: none;
+}
+
+.weather form button {
+  padding: 10px;
+  min-width: 50px;
+
+  background-color: #cecece75;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+main {
+  border-top: 1px solid #0000003b;
+  width: 100%;
+}
+main h2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+main h2 .flag {
+  width: 25px;
+  height: 25px;
+}
+
+main .temperature {
+  text-align: center;
+}
+
+main .description {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: capitalize;
+}
+
+main .description img {
+  width: 50px;
+  height: 50px;
+}
+
+main .details,
+main .details p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+main .details .humidity {
+  border-right: 1px solid #0000003b;
+  margin: 0.6rem;
+  padding: 0.6rem;
+}
+
+@media (min-width: 768px) {
+  .weather {
+    width: 100%;
+    max-width: 550px;
+    padding: 30px;
+  }
+
+  .weather form {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .weather h3 {
+    font-size: 30px;
+  }
+
+  .weather form input {
+    padding: 14px;
+    font-size: 16px;
+  }
+
+  .weather form button {
+    padding: 14px;
+    min-width: 65px;
+  }
+  main h2 {
+    font-size: 30px;
+  }
+  main h2 .flag {
+    width: 50px;
+    height: 50px;
+  }
+
+  main h2 .icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  main .temperature {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  main .description {
+    font-size: 20px;
+  }
+
+  main .description img {
+    width: 70px;
+    height: 70px;
+  }
+
+  main .details,
+  main .details p {
+    font-size: 20px;
+  }
+}
