@@ -1,4 +1,5 @@
 import { useState } from "react";
+import axios from "axios";
 import btnSearch from "./assets/icons/search.svg";
 import locationIcon from "./assets/icons/location.svg";
 import dropIcon from "./assets/icons/water_drop.svg";
@@ -49,12 +50,12 @@ export function App() {
 
       setCountryFlagUrl(flagUrl);
       setWeatherIconUrl(iconUrl);
-    } catch (err: any) {
+    } catch (err) {
       console.error("Erro capturado no componente:", err);
 
       setCityName("");
 
-      if (err.response && err.response.status === 404) {
+      if (axios.isAxiosError(err) && err.response?.status === 404) {
         setError("Cidade não encontrada.");
       } else {
         setError("Ops! Algo deu errado. Tente novamente mais tarde.");
