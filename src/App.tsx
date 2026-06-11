@@ -25,14 +25,20 @@ export function App() {
   const [countryFlagUrl, setCountryFlagUrl] = useState("");
   const [weatherIconUrl, setWeatherIconUrl] = useState("");
   const [weatherCondition, setWeatherCondition] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   async function handleSearch(e: React.SubmitEvent) {
     e.preventDefault();
+
+    if (!cityNameInput.trim()) return;
+
+    setError(null);
     try {
       const data = await getWeatherData(cityNameInput);
+
       setWeatherCondition(data.weather[0].main);
 
-      setCityName(data.name);
+      setCityName(data.name.trim());
       setTemperature(parseInt(data.main.temp).toString());
       setDescription(data.weather[0].description);
       setHumidity(data.main.humidity);
@@ -43,8 +49,16 @@ export function App() {
 
       setCountryFlagUrl(flagUrl);
       setWeatherIconUrl(iconUrl);
-    } catch (error) {
-      console.error("Erro ao carregar dados na tela:", error);
+    } catch (err: any) {
+      console.error("Erro capturado no componente:", err);
+
+      setCityName("");
+
+      if (err.response && err.response.status === 404) {
+        setError("Cidade não encontrada.");
+      } else {
+        setError("Ops! Algo deu errado. Tente novamente mais tarde.");
+      }
     }
   }
   const currentClass = backgroundClasses[weatherCondition] || "";
@@ -68,7 +82,9 @@ export function App() {
           </button>
         </form>
 
-        {cityName && (
+        {error && <p className="error-message">{error}</p>}
+
+        {cityName && !error && (
           <main>
             <h2>
               <img

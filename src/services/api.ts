@@ -5,18 +5,14 @@ const api = axios.create({
 });
 
 export const getWeatherData = async (city: string) => {
-  try {
-    const response = await api.get("/weather", {
-      params: {
-        q: city,
-        units: "metric",
-        appid: import.meta.env.VITE_API_KEY,
-        lang: "pt_br",
-      },
-    });
-    console.log(response.data);
-    return response.data;
-  } catch (error) {
-    console.error("Erro ao buscar o clima:", error);
-  }
+  const response = await api.get("/weather", {
+    params: {
+      q: city,
+      units: "metric",
+      appid: import.meta.env.VITE_API_KEY,
+      lang: "pt_br",
+    },
+  });
+
+  return response.data;
 };
